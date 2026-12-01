@@ -16,3 +16,13 @@ function getRole(session) {
     const role = session && session.user && session.user.app_metadata && session.user.app_metadata.role;
     return role === "employee" ? "employee" : "admin";
 }
+
+/** A short sideways shake that shows a form was refused. Pass the card element. */
+function shakeCard(card) {
+    if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    card.classList.remove("is-shake");
+    void card.offsetWidth;   // lets the animation start again if it was already running
+    card.classList.add("is-shake");
+    card.addEventListener("animationend", () => card.classList.remove("is-shake"), { once: true });
+}

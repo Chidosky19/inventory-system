@@ -990,3 +990,91 @@ a.emp-icon-btn { text-decoration: none; }
     .emp-brand { font-size: 14px; }
     .emp-top-actions { gap: 6px; }
 }
+
+
+/* =====================================================
+   Motion for the sign-in pages. The reduced-motion rule
+   further up already shortens every animation to nothing.
+   ===================================================== */
+
+.auth-card label { transition: color 0.15s; }
+.auth-field > i:first-child { transition: color 0.15s, transform 0.2s; }
+.auth-field:focus-within > i:first-child { color: var(--e-primary); transform: scale(1.12); }
+
+.auth-submit { position: relative; overflow: hidden; }
+.auth-submit:active:not(:disabled) { transform: scale(0.98); }
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* The two glows in the blue panel drift slowly */
+    @keyframes e-float-a { to { transform: translate(-50px, 60px) scale(1.12); } }
+    @keyframes e-float-b { to { transform: translate(70px, -50px) scale(1.15); } }
+
+    .auth-hero::before { animation: e-float-a 16s ease-in-out infinite alternate; }
+    .auth-hero::after { animation: e-float-b 20s ease-in-out infinite alternate; }
+
+    /* The logo bobs gently */
+    @keyframes e-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .auth-hero .auth-logo { animation: e-bob 4s ease-in-out infinite; }
+
+    /* Text in the blue panel slides in, and the three points arrive one by one.
+       "backwards" keeps them hidden during their delay and then hands control back. */
+    @keyframes e-slide-right { from { opacity: 0; transform: translateX(-26px); } }
+    @keyframes e-fade-up { from { opacity: 0; transform: translateY(14px); } }
+
+    .auth-brand-row { animation: e-slide-right 0.6s ease backwards; }
+    .auth-hero-copy h1 { animation: e-slide-right 0.7s ease 0.15s backwards; }
+    .auth-hero-copy > p { animation: e-slide-right 0.7s ease 0.3s backwards; }
+    .auth-points li { animation: e-slide-right 0.6s ease backwards; }
+    .auth-points li:nth-child(1) { animation-delay: 0.45s; }
+    .auth-points li:nth-child(2) { animation-delay: 0.6s; }
+    .auth-points li:nth-child(3) { animation-delay: 0.75s; }
+    .auth-hero-foot { animation: e-fade-up 0.6s ease 0.9s backwards; }
+
+    /* The form side: the card rises, then each line of the form follows */
+    .auth-card { animation: e-fade-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s backwards; }
+    .auth-card form > * { animation: e-fade-up 0.5s ease backwards; }
+    .auth-card form > :nth-child(1) { animation-delay: 0.25s; }
+    .auth-card form > :nth-child(2) { animation-delay: 0.3s; }
+    .auth-card form > :nth-child(3) { animation-delay: 0.35s; }
+    .auth-card form > :nth-child(4) { animation-delay: 0.4s; }
+    .auth-card form > :nth-child(5) { animation-delay: 0.45s; }
+    .auth-card form > :nth-child(6) { animation-delay: 0.5s; }
+    .auth-card form > :nth-child(7) { animation-delay: 0.55s; }
+    .auth-card form > :nth-child(8) { animation-delay: 0.6s; }
+    .auth-card form > :nth-child(9) { animation-delay: 0.65s; }
+    .auth-card form > :nth-child(10) { animation-delay: 0.7s; }
+    .auth-card form > :nth-child(n + 11) { animation-delay: 0.75s; }
+    .auth-foot, .auth-links { animation: e-fade-up 0.5s ease 0.75s backwards; }
+
+    /* A message slides in; a refused sign-in shakes the card */
+    @keyframes e-pop { from { opacity: 0; transform: translateY(-6px); } }
+    @keyframes e-shake {
+        0%, 100% { transform: translateX(0); }
+        15% { transform: translateX(-9px); }
+        30% { transform: translateX(8px); }
+        45% { transform: translateX(-6px); }
+        60% { transform: translateX(4px); }
+        75% { transform: translateX(-2px); }
+    }
+
+    .auth-alert:not([hidden]) { animation: e-pop 0.3s ease backwards; }
+    .auth-card.is-shake { animation: e-shake 0.45s ease; }
+
+    /* A light sweep across the button when you point at it */
+    .auth-submit::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -60%;
+        width: 40%;
+        height: 100%;
+        background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+        transform: skewX(-20deg);
+        pointer-events: none;
+    }
+
+    .auth-submit:hover:not(:disabled)::after { animation: e-shine 0.8s ease; }
+
+    @keyframes e-shine { to { left: 130%; } }
+}

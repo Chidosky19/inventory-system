@@ -259,3 +259,117 @@
     .al-card { padding: 28px 20px 22px; }
     .al-head h1 { font-size: 22px; }
 }
+
+
+/* =====================================================
+   Motion. The bigger effects switch off for visitors
+   whose device asks for reduced motion.
+   ===================================================== */
+
+/* Small, quiet effects that everyone gets */
+.al-field label { transition: color 0.15s; }
+.al-field:focus-within label { color: var(--a-primary); }
+
+.al-theme i { transition: transform 0.4s ease; }
+.al-theme:hover i { transform: rotate(25deg) scale(1.12); }
+
+.al-submit { position: relative; overflow: hidden; }
+.al-submit:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* Two soft colour blobs drift slowly behind the card */
+    .al-wrap { position: relative; overflow: hidden; isolation: isolate; }
+    .al-wrap > * { position: relative; z-index: 1; }
+
+    .al-wrap::before,
+    .al-wrap::after {
+        content: "";
+        position: absolute;
+        z-index: 0;
+        border-radius: 50%;
+        filter: blur(70px);
+        pointer-events: none;
+    }
+
+    .al-wrap::before {
+        width: 380px;
+        height: 380px;
+        top: -90px;
+        left: -70px;
+        background: var(--a-primary);
+        opacity: 0.13;
+        animation: al-float-a 14s ease-in-out infinite alternate;
+    }
+
+    .al-wrap::after {
+        width: 440px;
+        height: 440px;
+        right: -110px;
+        bottom: -120px;
+        background: #7c3aed;
+        opacity: 0.11;
+        animation: al-float-b 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes al-float-a { to { transform: translate(70px, 50px) scale(1.15); } }
+    @keyframes al-float-b { to { transform: translate(-60px, -70px) scale(1.2); } }
+
+    /* The card rises into place, then its parts appear one after another.
+       "backwards" keeps them hidden during their delay and hands control back afterwards,
+       so hover and focus effects still work. */
+    @keyframes al-rise { from { opacity: 0; transform: translateY(24px) scale(0.98); } }
+    @keyframes al-fade-up { from { opacity: 0; transform: translateY(12px); } }
+
+    .al-card { animation: al-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+
+    .al-brand,
+    .al-head h1,
+    .al-sub,
+    .al-field,
+    .al-forgot,
+    .al-submit,
+    .al-switch,
+    .al-links { animation: al-fade-up 0.5s ease backwards; }
+
+    .al-brand { animation-delay: 0.25s; }
+    .al-head h1 { animation-delay: 0.32s; }
+    .al-sub { animation-delay: 0.38s; }
+    .al-field:nth-of-type(1) { animation-delay: 0.46s; }
+    .al-field:nth-of-type(2) { animation-delay: 0.53s; }
+    .al-forgot { animation-delay: 0.59s; }
+    .al-submit { animation-delay: 0.65s; }
+    .al-switch { animation-delay: 0.74s; }
+    .al-links { animation-delay: 0.82s; }
+
+    /* A message slides in; a refused sign-in gives the card a short shake */
+    @keyframes al-pop { from { opacity: 0; transform: translateY(-6px); } }
+    @keyframes al-shake {
+        0%, 100% { transform: translateX(0); }
+        15% { transform: translateX(-9px); }
+        30% { transform: translateX(8px); }
+        45% { transform: translateX(-6px); }
+        60% { transform: translateX(4px); }
+        75% { transform: translateX(-2px); }
+    }
+
+    .al-alert:not([hidden]) { animation: al-pop 0.3s ease backwards; }
+    .al-card.is-shake { animation: al-shake 0.45s ease; }
+
+    /* A light sweep across the button when you point at it */
+    .al-submit::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -60%;
+        width: 40%;
+        height: 100%;
+        background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+        transform: skewX(-20deg);
+        pointer-events: none;
+    }
+
+    .al-submit:hover:not(:disabled)::after { animation: al-shine 0.8s ease; }
+
+    @keyframes al-shine { to { left: 130%; } }
+}

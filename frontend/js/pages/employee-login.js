@@ -18,6 +18,8 @@
         message.textContent = text;
         message.classList.toggle("is-success", type === "success");
         message.hidden = false;
+
+        if (type !== "success") shakeCard(document.querySelector(".auth-card"));
     }
 
     const resend = $("resendConfirmation");

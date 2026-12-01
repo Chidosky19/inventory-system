@@ -16,6 +16,8 @@
         message.textContent = text;
         message.classList.toggle("is-success", type === "success");
         message.hidden = false;
+
+        if (type !== "success") shakeCard(document.querySelector(".al-card"));
     }
 
     function setLoading(loading) {
