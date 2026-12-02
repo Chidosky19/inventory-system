@@ -999,7 +999,7 @@ a.emp-icon-btn { text-decoration: none; }
 
 .auth-card label { transition: color 0.15s; }
 .auth-field > i:first-child { transition: color 0.15s, transform 0.2s; }
-.auth-field:focus-within > i:first-child { color: var(--e-primary); transform: scale(1.12); }
+.auth-field:focus-within > i:first-child { color: var(--e-primary); transform: translateY(-50%) scale(1.12); }
 
 .auth-submit { position: relative; overflow: hidden; }
 .auth-submit:active:not(:disabled) { transform: scale(0.98); }
@@ -1077,4 +1077,101 @@ a.emp-icon-btn { text-decoration: none; }
     .auth-submit:hover:not(:disabled)::after { animation: e-shine 0.8s ease; }
 
     @keyframes e-shine { to { left: 130%; } }
+}
+
+
+/* ===== More movement (the icons, words and burst are created by js/core/motion.js) ===== */
+
+.fx-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.fx-inner { position: absolute; inset: -40px; transition: transform 0.35s ease-out; }
+.fx-icon { position: absolute; bottom: -70px; left: var(--left); font-size: var(--size); opacity: 0; will-change: transform, opacity; }
+
+.fx-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(0);
+    pointer-events: none;
+}
+
+.fx-confetti {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    z-index: 5;
+    width: 8px;
+    height: 13px;
+    border-radius: 2px;
+    background: var(--c);
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* Icons float upwards, drifting sideways and turning slowly */
+    .fx-icon { animation: fx-rise var(--dur) linear var(--delay) infinite; }
+
+    @keyframes fx-rise {
+        0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+        12% { opacity: var(--alpha); }
+        88% { opacity: var(--alpha); }
+        100% { transform: translate(var(--drift), -120vh) rotate(var(--spin)); opacity: 0; }
+    }
+
+    .fx-ripple { animation: fx-ripple 0.6s ease-out forwards; }
+    @keyframes fx-ripple { to { transform: scale(1); opacity: 0; } }
+
+    .fx-confetti { animation: fx-burst 0.95s cubic-bezier(0.15, 0.7, 0.3, 1) var(--d) forwards; }
+
+    @keyframes fx-burst {
+        0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+        100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.8); opacity: 0; }
+    }
+
+    /* A slow sheen keeps passing over the sign-in button */
+    .auth-submit::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+        background-size: 250% 100%;
+        background-position: 150% 0;
+        animation: fx-sheen 3.8s ease-in-out 1.5s infinite;
+        pointer-events: none;
+    }
+
+    @keyframes fx-sheen {
+        0% { background-position: 150% 0; }
+        55%, 100% { background-position: -50% 0; }
+    }
+
+    /* Success: the card pops */
+    .auth-card.is-done { animation: fx-done 0.5s ease; }
+
+    @keyframes fx-done {
+        0% { transform: scale(1); }
+        40% { transform: scale(1.03); }
+        100% { transform: scale(1); }
+    }
+}
+
+/* Success colours (no movement, so everyone gets them) */
+.auth-card.is-done .auth-submit { background: #16a34a; color: #fff; opacity: 1; box-shadow: 0 10px 22px rgba(22, 163, 74, 0.35); }
+
+.auth-card { position: relative; }
+.auth-hero > .fx-layer { z-index: 0; }
+.auth-hero > :not(.fx-layer) { position: relative; z-index: 1; }
+.auth-hero .fx-icon { color: #fff; --alpha: 0.17; }
+
+.fx-word { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* The headline's words rise in one after another */
+    .auth-hero-copy h1.fx-split { animation: none; }
+    .fx-word { animation: fx-word-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: calc(0.2s + var(--i) * 0.12s); }
+    @keyframes fx-word-in { from { opacity: 0; transform: translateY(0.6em) rotate(3deg); } }
+
+    /* The blue panel's colours slowly shift */
+    .auth-hero { background-size: 170% 170%; animation: fx-gradient 14s ease-in-out infinite alternate; }
+    @keyframes fx-gradient { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
 }

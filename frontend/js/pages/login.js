@@ -63,6 +63,10 @@
         }
 
         showMessage("Signed in. Redirecting...", "success");
+
+        // A short celebration, then on to the dashboard
+        if (typeof celebrate === "function") await celebrate(document.querySelector(".al-card"));
+
         window.location.replace(AUTH_PAGES[getRole(data.session)].home);
     });
 })();

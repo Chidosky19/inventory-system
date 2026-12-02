@@ -104,6 +104,10 @@
         }
 
         showMessage("Welcome! Taking you to your workspace...", "success");
+
+        // A short celebration, then on to the workspace
+        if (typeof celebrate === "function") await celebrate(document.querySelector(".auth-card"));
+
         window.location.replace(AUTH_PAGES[getRole(data.session)].home);
     });
 })();
